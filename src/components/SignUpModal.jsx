@@ -74,17 +74,6 @@ const SignUpModal = ({ onClose, onSuccess, onSwitchToSignIn }) => {
         <h2 className="modal-title">{t('auth.signUp.title')}</h2>
         <p className="modal-subtitle">{t('auth.signUp.subtitle')}</p>
         
-        {/* Free Forever Banner - All Features Free */}
-        <div className="trial-banner" style={{ background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)' }}>
-          <div className="trial-badge">
-            <span className="trial-icon">🎁</span>
-            <span className="trial-text">100% Free</span>
-          </div>
-          <p className="trial-description">
-            All features are completely free. No credit card, no subscription, just wellness!
-          </p>
-        </div>
-        
         {error && (
           <div className="auth-error-message">
             <AlertCircle size={18} />
