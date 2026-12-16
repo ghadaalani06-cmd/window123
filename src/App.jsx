@@ -28,7 +28,6 @@ const SelfLoveCare = lazy(() => import('./components/SelfLoveCare'))
 const MoodTracker = lazy(() => import('./components/MoodTracker'))
 const EmotionInsights = lazy(() => import('./components/EmotionInsights'))
 const Profile = lazy(() => import('./components/Profile'))
-const Notifications = lazy(() => import('./components/Notifications'))
 const PersonalInformation = lazy(() => import('./components/PersonalInformation'))
 const About = lazy(() => import('./components/About'))
 const Contact = lazy(() => import('./components/Contact'))
@@ -201,7 +200,7 @@ function App() {
                     <Route path="/wellness/mood" element={<MoodTracker />} />
                     <Route path="/profile" element={<Profile />} />
                     <Route path="/profile/personal-info" element={<PersonalInformation />} />
-                    <Route path="/notifications" element={<Notifications />} />
+                    <Route path="/notifications" element={<Navigate to="/dashboard" replace />} />
                     <Route path="/info/about" element={<About />} />
                     <Route path="/info/contact" element={<Contact />} />
                     <Route path="/wellness-report" element={<WellnessReport />} />
