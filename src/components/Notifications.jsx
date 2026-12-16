@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { Bell, Check, X, Info, AlertCircle, CheckCircle, Clock, Mail, Send, Smartphone } from 'lucide-react'
 import { sendNotificationEmail, getEmailPreferences, getUserEmail, isEmailJSConfigured } from '../utils/emailNotifications'
 import { sendWellnessNotification, checkResendConfigured } from '../utils/resendNotifications'
@@ -256,7 +256,7 @@ const Notifications = () => {
             </button>
           </div>
         </div>
-        {activeTab === 'list' && notifications.length > 0 && emailjsConfigured && (
+        {activeTab === 'list' && notifications.length > 0 && (resendConfigured || emailjsConfigured) && (
           <button 
             className="send-all-emails-btn"
             onClick={handleSendAllEmails}
