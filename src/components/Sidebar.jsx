@@ -96,7 +96,6 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
       />
       <aside className={`sidebar ${isOpen ? 'open' : 'closed'}`}>
         <div className="sidebar-header" onClick={() => handleNavigation('/dashboard')}>
-          <img src="/sun.jpg" alt={t('app.name')} className="sidebar-logo-img" />
           <h2>{t('app.name')}</h2>
         </div>
         
