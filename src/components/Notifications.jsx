@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Bell, Check, X, Info, AlertCircle, CheckCircle, Clock, Mail, Send, Smartphone } from 'lucide-react'
 import { sendNotificationEmail, getEmailPreferences, getUserEmail, isEmailJSConfigured } from '../utils/emailNotifications'
-import { sendWellnessNotification, isResendConfigured } from '../utils/resendNotifications'
+import { sendWellnessNotification, checkResendConfigured } from '../utils/resendNotifications'
 import NotificationSettings from './NotificationSettings/NotificationSettings'
 import { useTranslation } from 'react-i18next'
 import './Notifications.css'
@@ -83,10 +83,15 @@ const Notifications = () => {
   }
 
   const [sendingEmails, setSendingEmails] = useState({})
+  const [resendConfigured, setResendConfigured] = useState(false)
   const emailPrefs = getEmailPreferences()
   const userEmail = getUserEmail() // Get user email from utility
   const emailjsConfigured = isEmailJSConfigured()
-  const resendConfigured = isResendConfigured()
+
+  useEffect(() => {
+    checkResendConfigured().then(setResendConfigured)
+  }, [])
+
 
   const handleSendEmail = async (notification) => {
     const email = getUserEmail() // Always get fresh email
