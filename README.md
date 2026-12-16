@@ -1,22 +1,22 @@
-# Window — Wellness app
+# Window
 
-A responsive wellness companion built with React and Vite.
+Recreated from the public source repository [ghada1234/window](https://github.com/ghada1234/window).
 
 ## Run locally
-1. Install Node.js 20+
-2. Run `npm install`
-3. Run `npm run dev`
 
-## Build
-`npm run build`
+```bash
+npm install
+npm run dev
+```
 
-## Deploy to Vercel
-Import this GitHub repository in Vercel. Framework preset: Vite; build command: `npm run build`; output directory: `dist`.
+Run the Express API separately with `npm run server`, or run both Vite and the API with `npm run dev:full`.
 
-## Current starter features
-- Responsive landing page and dashboard
-- Signup/login demo flow with local browser storage
-- Daily water, mood, movement and sleep tracking
-- Journal entries and habit checklist
+## Configuration
 
-**Note:** Authentication in this starter is a local demo, not production identity verification. Before public launch, connect Firebase/Supabase Auth and a database, add server-side validation, and configure secure environment variables.
+Copy `.env.example` to `.env` and provide your own credentials. The original example environment file contained a populated Gemini API key, so this clone deliberately uses a blank placeholder. Never commit real secrets.
+
+The original Firebase client configuration is retained in `src/utils/firebase.js`. Confirm Firebase Authentication, Firestore rules, messaging configuration, and allowed domains before production use.
+
+## Source fidelity
+
+React components, application logic, styles, localization resources, API/server code, build configuration, and Markdown feature guides are copied from the original repository. Some binary media files could not be transferred through the available GitHub text-file interface; see `CLONE_MEDIA_NOTES.md`.

@@ -1,0 +1,117 @@
+.app {
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+  min-height: -webkit-fill-available;
+  position: relative;
+  overflow-x: hidden;
+  /* iOS specific fixes */
+  -webkit-overflow-scrolling: touch;
+  flex: 1;
+}
+
+/* Language Switcher moved to Sidebar - old styles kept for backward compatibility */
+.app > .language-switcher {
+  display: none;
+}
+
+.main-content {
+  flex: 1;
+  margin-left: var(--sidebar-width);
+  transition: margin-left 0.3s ease;
+  padding: var(--container-padding);
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+html[dir="rtl"] .main-content {
+  margin-left: 0;
+  margin-right: var(--sidebar-width);
+}
+
+.main-content.sidebar-closed {
+  margin-left: var(--sidebar-collapsed-width);
+}
+
+html[dir="rtl"] .main-content.sidebar-closed {
+  margin-left: 0;
+  margin-right: var(--sidebar-collapsed-width);
+}
+
+@media (max-width: 768px) {
+  .main-content {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding: 4rem 1rem 5rem 1rem;
+    /* iOS safe area support */
+    padding-left: max(1rem, env(safe-area-inset-left));
+    padding-right: max(1rem, env(safe-area-inset-right));
+    padding-bottom: max(5rem, calc(5rem + env(safe-area-inset-bottom)));
+    width: 100%;
+    min-height: 100vh;
+    min-height: -webkit-fill-available;
+    position: relative;
+    z-index: 1;
+    /* iOS rendering fix */
+    -webkit-overflow-scrolling: touch;
+    transform: translateZ(0);
+    -webkit-transform: translateZ(0);
+  }
+  
+  .main-content.sidebar-open {
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  html[dir="rtl"] .main-content {
+    margin-left: 0;
+    margin-right: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .main-content {
+    padding: 4rem 0.75rem 5rem 0.75rem;
+  }
+}
+
+/* Tablet Portrait Mode (769px - 1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .main-content {
+    padding: 2rem 1.5rem;
+  }
+}
+
+/* Large Screens (1441px+) */
+@media (min-width: 1441px) {
+.main-content {
+    padding: 2.5rem 3rem;
+    max-width: var(--max-content-width);
+    margin-left: auto;
+    margin-right: auto;
+}
+
+  .sidebar {
+    width: 300px;
+}
+}
+
+/* Ultra Large Screens (1921px+) */
+@media (min-width: 1921px) {
+  .main-content {
+    padding: 3rem 4rem;
+  }
+  
+  .sidebar {
+    width: 320px;
+  }
+}
+
+/* Landscape Orientation on Mobile */
+@media (max-width: 896px) and (orientation: landscape) {
+  .main-content {
+    padding: 3.5rem 1rem 1rem 1rem;
+  }
+}

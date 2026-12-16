@@ -1,2 +1,57 @@
-<!doctype html>
-<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="theme-color" content="#f7f8f4"/><meta name="description" content="Window — your gentle space for everyday wellbeing."/><title>Window — Your wellness space</title></head><body><div id="root"></div><script type="module" src="/src/main.jsx"></script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>Find Your Inner Peace</title>
+    
+    <!-- Meta Tags -->
+    <meta name="description" content="Your comprehensive wellness platform for meditation, nutrition tracking, sleep analysis, and AI-powered health insights" />
+    <meta name="theme-color" content="#6366f1" />
+    
+    <!-- Prevent iOS from treating as app when not installed -->
+    <meta name="format-detection" content="telephone=no" />
+    
+    <!-- Emergency fallback if JavaScript fails -->
+    <noscript>
+      <meta http-equiv="refresh" content="0; url=/emergency.html">
+    </noscript>
+  </head>
+  <body>
+    <div id="root">
+      <!-- Loading indicator while app loads -->
+      <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; font-family: -apple-system, BlinkMacSystemFont, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; text-align: center; padding: 20px;">
+        <div style="width: 60px; height: 60px; border: 6px solid rgba(255,255,255,0.3); border-top-color: white; border-radius: 50%; animation: spin 1s linear infinite;"></div>
+        <h2 style="margin-top: 20px; font-size: 24px;">Loading App...</h2>
+        <p style="margin-top: 10px; opacity: 0.8;">Please wait a moment</p>
+        <style>
+          @keyframes spin {
+            to { transform: rotate(360deg); }
+          }
+        </style>
+      </div>
+    </div>
+    
+    <!-- PWA Service Worker Info -->
+    <script>
+      console.log('🌐 Page loading...');
+      console.log('📱 Device:', navigator.userAgent);
+      console.log('📏 Screen:', window.innerWidth, 'x', window.innerHeight);
+      
+      // Check service worker support (don't unregister - needed for PWA!)
+      if ('serviceWorker' in navigator) {
+        console.log('✅ Service Worker supported - PWA ready');
+      } else {
+        console.log('❌ Service Worker not supported - PWA unavailable');
+      }
+    </script>
+    
+    <!-- Load React app -->
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+
+

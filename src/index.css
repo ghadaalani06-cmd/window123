@@ -1,0 +1,338 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  /* Calm Color Palette - Nature-Inspired & Soothing */
+  --primary-color: #7FB3A8;        /* Soft sage green - calming, nature-inspired */
+  --primary-dark: #6B9B8A;         /* Deeper sage green */
+  --primary-light: #A8C5BD;        /* Light sage for hover states */
+  --secondary-color: #9B9BC8;        /* Soft lavender - peaceful, serene */
+  --accent-color: #5FA8A3;         /* Soft teal - fresh, tranquil */
+  --bg-color: #FAF9F6;             /* Warm cream - soft, welcoming */
+  --card-bg: #FFFFFF;               /* Pure white for cards */
+  --text-primary: #2D3748;           /* Soft charcoal - readable but gentle */
+  --text-secondary: #6B7A8F;         /* Soft gray - secondary text */
+  --border-color: #E5E8EB;         /* Soft gray border */
+  --success-color: #6B9B8A;         /* Sage green for success states */
+  --warning-color: #D4A574;         /* Soft amber for warnings */
+  --error-color: #C99A9A;           /* Soft rose for errors */
+  --info-color: #8B9DC3;            /* Soft periwinkle for info */
+  
+  /* Layout - Fluid Responsive */
+  --sidebar-width: 280px;
+  --sidebar-collapsed-width: 60px;
+  --max-content-width: 1400px;
+  --container-padding: clamp(1rem, 3vw, 2rem);
+  
+  /* Fluid Typography */
+  --font-size-xs: clamp(0.75rem, 1.5vw, 0.875rem);
+  --font-size-sm: clamp(0.875rem, 1.8vw, 1rem);
+  --font-size-base: clamp(1rem, 2vw, 1.125rem);
+  --font-size-lg: clamp(1.125rem, 2.5vw, 1.25rem);
+  --font-size-xl: clamp(1.25rem, 3vw, 1.5rem);
+  --font-size-2xl: clamp(1.5rem, 4vw, 2rem);
+  --font-size-3xl: clamp(2rem, 5vw, 2.5rem);
+  
+  /* Spacing - Fluid */
+  --spacing-xs: clamp(0.25rem, 0.5vw, 0.5rem);
+  --spacing-sm: clamp(0.5rem, 1vw, 0.75rem);
+  --spacing-md: clamp(0.75rem, 1.5vw, 1rem);
+  --spacing-lg: clamp(1rem, 2vw, 1.5rem);
+  --spacing-xl: clamp(1.5rem, 3vw, 2rem);
+  
+  /* Shadows */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+html {
+  scroll-behavior: smooth;
+  /* iOS viewport height fix */
+  height: -webkit-fill-available;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+  width: 100%;
+  max-width: 100vw;
+  /* iOS specific fixes */
+  -webkit-overflow-scrolling: touch;
+  -webkit-tap-highlight-color: transparent;
+  position: relative;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+  min-height: -webkit-fill-available;
+  /* iOS height fix */
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Universal Responsive Container */
+.responsive-container {
+  width: 100%;
+  max-width: var(--max-content-width);
+  margin: 0 auto;
+  padding: var(--container-padding);
+}
+
+/* Responsive Grid System */
+.responsive-grid {
+  display: grid;
+  gap: var(--spacing-lg);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+}
+
+.responsive-grid-2 {
+  display: grid;
+  gap: var(--spacing-lg);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
+}
+
+/* Fluid Images */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-color);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}
+
+/* Button Reset */
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+button:focus {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}
+
+/* Link Reset */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:focus {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Input Reset */
+input,
+textarea,
+select {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}
+
+/* Utility Classes */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
+
+.slide-in {
+  animation: slideIn 0.3s ease-out;
+}
+
+/* Device Breakpoints - Comprehensive Coverage */
+
+/* Extra Small Devices - Small Phones (320px - 480px) */
+@media (max-width: 480px) {
+  :root {
+    --sidebar-width: 260px;
+    --sidebar-collapsed-width: 0px;
+    --container-padding: 0.75rem;
+  }
+
+  body {
+    font-size: 14px;
+  }
+
+  button {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+}
+
+/* Small Devices - Phones (481px - 768px) */
+@media (min-width: 481px) and (max-width: 768px) {
+  :root {
+    --sidebar-width: 280px;
+    --sidebar-collapsed-width: 0px;
+  }
+
+  body {
+    font-size: 15px;
+  }
+
+  button {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+}
+
+/* Medium Devices - Tablets (769px - 1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+  :root {
+    --sidebar-width: 280px;
+  }
+
+  body {
+    font-size: 16px;
+  }
+}
+
+/* Large Devices - Laptops (1025px - 1440px) */
+@media (min-width: 1025px) and (max-width: 1440px) {
+  :root {
+    --sidebar-width: 280px;
+  }
+
+  body {
+    font-size: 16px;
+  }
+}
+
+/* Extra Large Devices - Desktop (1441px - 1920px) */
+@media (min-width: 1441px) and (max-width: 1920px) {
+  :root {
+    --sidebar-width: 300px;
+    --max-content-width: 1600px;
+  }
+}
+
+/* Ultra Large Devices - Large Monitors (1921px+) */
+@media (min-width: 1921px) {
+  :root {
+    --sidebar-width: 320px;
+    --max-content-width: 1800px;
+  }
+
+  body {
+    font-size: 18px;
+  }
+}
+
+/* Universal Mobile/Touch Styles */
+@media (max-width: 768px) {
+  /* Better touch targets for mobile */
+  button,
+  a,
+  input[type="button"],
+  input[type="submit"] {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  /* Disable focus outlines for touch devices */
+  button:focus:not(:focus-visible),
+  a:focus:not(:focus-visible),
+  input:focus:not(:focus-visible),
+  textarea:focus:not(:focus-visible),
+  select:focus:not(:focus-visible) {
+    outline: none;
+  }
+}
