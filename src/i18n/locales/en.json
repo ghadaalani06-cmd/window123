@@ -50,9 +50,9 @@
       "title": "Find Your Inner Peace",
       "subtitle": "Your Comprehensive Wellness & Meditation Platform",
       "description": "Track your mood, meditate, and discover AI-powered insights for a healthier, happier you.",
-      "trialBadge": "🎁 First Week Free",
-      "trialNotice": "No credit card required • Cancel anytime",
-      "ctaSignUp": "Start Free Week",
+      "trialBadge": "",
+      "trialNotice": "",
+      "ctaSignUp": "Sign Up",
       "ctaSignIn": "Sign In"
     },
     "sections": {
@@ -802,9 +802,6 @@
     "box-breathing": "Box Breathing",
     "body-scan": "Body Scan",
     "cold-water": "Cold Water",
-    "pmr": "Progressive Muscle Relaxation",
-    "pmrTitle": "Progressive Muscle Relaxation (PMR)",
-    "pmrIntro": "Tense each muscle group for 5 seconds, then release for 10 seconds. Notice the difference between tension and relaxation.",
     "pmr": {
       "hands": {
         "title": "Hands & Forearms",
@@ -835,6 +832,8 @@
         "instruction": "Curl toes tightly, then release and spread them"
       }
     },
+    "pmrTitle": "Progressive Muscle Relaxation (PMR)",
+    "pmrIntro": "Tense each muscle group for 5 seconds, then release for 10 seconds. Notice the difference between tension and relaxation.",
     "startPMR": "Start PMR Session",
     "planActivity": "Plan Activity",
     "newActivationPlan": "New Behavioral Activation Plan",
@@ -2398,5 +2397,3 @@
     }
   }
 }
-
-
