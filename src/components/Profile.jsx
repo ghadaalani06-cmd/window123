@@ -3,7 +3,7 @@ import { User, Mail, Calendar, Target, Award, Settings, LogOut, Bell, CheckCircl
 import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { getEmailPreferences, saveEmailPreferences, isEmailJSConfigured } from '../utils/emailNotifications'
-import { isResendConfigured } from '../utils/resendNotifications'
+import { checkResendConfigured } from '../utils/resendNotifications'
 import { signOut as logout, getCurrentUser } from '../utils/firebaseAuth'
 import { getJSON, setJSON } from '../utils/storage'
 import './Profile.css'
@@ -29,10 +29,15 @@ const Profile = () => {
   })
 
   const [emailPrefs, setEmailPrefs] = useState(getEmailPreferences())
+  const [resendConfigured, setResendConfigured] = useState(false)
   const [showEmailSettings, setShowEmailSettings] = useState(false)
   const [profileImage, setProfileImage] = useState(null)
   const [showImageOptions, setShowImageOptions] = useState(false)
   const fileInputRef = useRef(null)
+
+  useEffect(() => {
+    checkResendConfigured().then(setResendConfigured)
+  }, [])
 
   useEffect(() => {
     // Load profile image from localStorage
@@ -237,7 +242,7 @@ const Profile = () => {
               <h4>{t('profile.emailSettings.title')}</h4>
               
               {/* Email Service Configuration Status */}
-              {isResendConfigured() ? (
+              {resendConfigured ? (
                 <div style={{ 
                   background: '#d1fae5', 
                   border: '1px solid #10b981', 
@@ -296,9 +301,9 @@ const Profile = () => {
                     <ol style={{ color: '#78350f', fontSize: '13px', marginLeft: '20px', lineHeight: '1.8', marginTop: '8px' }}>
                       <li>Sign up at <a href="https://resend.com" target="_blank" rel="noopener noreferrer" style={{ color: '#d97706' }}>resend.com</a></li>
                       <li>Get your API key</li>
-                      <li>Add to .env:
+                      <li>Add in Vercel → Project Settings → Environment Variables (server-side only):
                         <code style={{ display: 'block', background: '#fff', padding: '8px', marginTop: '5px', borderRadius: '4px', fontSize: '12px' }}>
-                          VITE_RESEND_API_KEY=your_api_key
+                          RESEND_API_KEY=your_api_key
                         </code>
                       </li>
                     </ol>
