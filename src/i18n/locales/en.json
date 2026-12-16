@@ -2391,5 +2391,29 @@
       "medium": "Medium",
       "hard": "Hard"
     }
+  },
+  "installApp": {
+    "button": "Install app",
+    "title": "Install Find Your Inner Peace",
+    "iosTitle": "Add to iPhone",
+    "iosSteps": [
+      "Open this website in Safari.",
+      "Tap the Share button.",
+      "Scroll down and choose Add to Home Screen.",
+      "Tap Add."
+    ],
+    "androidTitle": "Install on Android",
+    "androidSteps": [
+      "Open this website in Chrome.",
+      "Tap the three-dot menu.",
+      "Choose Install app or Add to Home screen.",
+      "Confirm the installation."
+    ],
+    "otherTitle": "Install from your browser",
+    "otherSteps": [
+      "Open your browser menu.",
+      "Choose Install app or Add to Home screen, if available."
+    ],
+    "close": "Close"
   }
 }
