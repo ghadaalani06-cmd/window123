@@ -24,19 +24,6 @@ const About = () => {
           maxWidth: '800px',
           margin: '0 auto'
         }}>
-          <img 
-            src="/ghads-alani.jpg" 
-            alt="Ghada Al-Ani" 
-            style={{
-              width: '150px',
-              height: '150px',
-              borderRadius: '50%',
-              objectFit: 'cover',
-              border: '4px solid white',
-              boxShadow: '0 8px 24px rgba(0,0,0,0.2)',
-              marginBottom: '1.5rem'
-            }}
-          />
           <h2 style={{ margin: '0 0 0.5rem 0', fontSize: '2rem' }}>{t('about.creator.name')}</h2>
           <p style={{ margin: '0 0 1rem 0', fontSize: '1.2rem', opacity: 0.95 }}>
             {t('about.creator.title')}
