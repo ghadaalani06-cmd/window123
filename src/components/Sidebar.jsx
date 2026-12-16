@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
-import { Menu, X, Home, Brain, BookOpen, Apple, Droplet, Activity, Moon, Heart, Users, MessageCircle, Palette, Target, Sparkles, FileText, Info, Phone, User, UserCircle, ClipboardList, Bell, Share2, ChefHat, Globe } from 'lucide-react'
+import { Menu, X, Home, Brain, BookOpen, Apple, Droplet, Activity, Moon, Heart, Users, MessageCircle, Palette, Target, Sparkles, FileText, Info, Phone, User, UserCircle, ClipboardList, Share2, ChefHat, Globe } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import './Sidebar.css'
 
@@ -37,7 +37,6 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
     { icon: Sparkles, label: t('sidebar.aiHub'), path: '/ai-hub' },
     { icon: ClipboardList, label: t('sidebar.wellnessReport'), path: '/wellness-report' },
     { icon: Activity, label: t('sidebar.wearableDevices'), path: '/wearable-sync' },
-    { icon: Bell, label: t('nav.notifications'), path: '/notifications' },
     { icon: UserCircle, label: t('nav.profile'), children: [
       { label: t('nav.profile'), path: '/profile' },
       { label: t('sidebar.personalInfo'), path: '/profile/personal-info' },
