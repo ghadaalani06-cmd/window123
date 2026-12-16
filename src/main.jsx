@@ -5,6 +5,15 @@ import './index.css'
 import './styles/rtl.css'
 import './i18n/i18n'
 
+// Register the service worker so the app can be installed on supported devices.
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch((error) => {
+      console.error('Service worker registration failed:', error)
+    })
+  })
+}
+
 // Add error handling
 console.log('🚀 main.jsx loading...')
 
