@@ -103,7 +103,6 @@ const LandingPage = () => {
       <header className="landing-header">
         <div className="header-container">
           <div className="logo" onClick={() => isLoggedIn ? navigate('/dashboard') : navigate('/landing')} style={{ cursor: 'pointer' }}>
-            <img src="/sun.jpg" alt={t('app.name')} className="logo-icon-img" />
             <span className="logo-text">{t('app.name')}</span>
           </div>
           <nav className="header-nav">
