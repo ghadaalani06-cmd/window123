@@ -264,9 +264,7 @@
       "button": "Sign In",
       "signing": "Signing in...",
       "noAccount": "Don't have an account?",
-      "signUpLink": "Sign Up",
-      "or": "or",
-      "continueWithGoogle": "Continue with Google"
+      "signUpLink": "Sign Up"
     },
     "signUp": {
       "title": "Sign Up",
@@ -283,8 +281,6 @@
       "creating": "Creating account...",
       "haveAccount": "Already have an account?",
       "signInLink": "Sign In",
-      "or": "or",
-      "continueWithGoogle": "Continue with Google",
       "passwordMatch": "Passwords match"
     },
     "forgotPassword": {
