@@ -1,8 +1,22 @@
-import { GoogleGenerativeAI } from '@google/generative-ai'
-
-// Initialize Gemini AI
-const API_KEY = import.meta.env.VITE_GEMINI_API_KEY || ''
-const genAI = API_KEY ? new GoogleGenerativeAI(API_KEY) : null
+// Gemini requests are proxied through /api/gemini so the secret stays on the server.
+const genAI = {
+  getGenerativeModel: () => ({
+    generateContent: async (contents) => {
+      const response = await fetch('/api/gemini', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ contents })
+      })
+      const payload = await response.json().catch(() => ({}))
+      if (!response.ok) {
+        const error = new Error(payload.error || 'Gemini request failed.')
+        error.status = response.status
+        throw error
+      }
+      return { response: { text: () => payload.text || '' } }
+    }
+  })
+}
 
 // Force a single stable model: Gemini 2.5 Flash
 const DEFAULT_MODEL = 'gemini-2.5-flash'
@@ -13,7 +27,7 @@ const normalizeGeminiError = (error) => {
   const status = error?.status || error?.response?.status
   if (status === 403 || message.includes('403')) {
     if (message.includes('leaked')) {
-      return 'Your Gemini API key was reported as leaked. Create a new key in Google AI Studio, update VITE_GEMINI_API_KEY, then redeploy.'
+      return 'Your Gemini API key was reported as leaked. Create a new key in Google AI Studio, update GEMINI_API_KEY in Vercel, then redeploy.'
     }
     return 'Gemini access denied (403). Check billing, model access, and API key permissions.'
   }
@@ -89,7 +103,7 @@ If you cannot read the label clearly, return:
 // Analyze food from image using Gemini Vision
 export const analyzeFoodImage = async (imageFile) => {
   if (!genAI) {
-    throw new Error('Gemini API key not configured. Please set VITE_GEMINI_API_KEY in your .env file.')
+    throw new Error('Gemini API key not configured. Please add GEMINI_API_KEY to your Vercel Environment Variables and redeploy.')
   }
 
   try {
@@ -572,5 +586,5 @@ Return ONLY a valid JSON object with insights:
 
 // Check if Gemini API is configured
 export const isGeminiConfigured = () => {
-  return !!API_KEY
+  return true
 }
