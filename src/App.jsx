@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, lazy, Suspense } from 'react'
 import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import { onAuthChange } from './utils/firebaseAuth'
 import { initGA, trackPageView } from './utils/googleAnalytics'
@@ -7,36 +7,39 @@ import { WellnessProvider } from './context/WellnessContext'
 import LandingPage from './components/LandingPage'
 import InstallAppButton from './components/InstallAppButton'
 import Sidebar from './components/Sidebar'
-import Dashboard from './components/Dashboard'
-import Nutrition from './components/Nutrition'
-import WaterLog from './components/WaterLog'
-import ActivityTracker from './components/ActivityTracker'
-import SleepTracker from './components/SleepTracker'
 // import MindPractices from './components/MindPractices' - Removed
-import Journal from './components/Journal'
-import AIWellnessHub from './components/AIWellnessHub'
-import HabitsGoals from './components/HabitsGoals'
-import Hobbies from './components/Hobbies'
-import WhatsAppGroups from './components/WhatsAppGroups'
-import SelfLoveCare from './components/SelfLoveCare'
-import MoodTracker from './components/MoodTracker'
-import EmotionInsights from './components/EmotionInsights'
-import Profile from './components/Profile'
-import Notifications from './components/Notifications'
-import PersonalInformation from './components/PersonalInformation'
-import About from './components/About'
-import Contact from './components/Contact'
 import StorageWarning from './components/StorageWarning'
-import ResetPassword from './components/ResetPassword'
-import WellnessReport from './components/WellnessReport'
-import WearableSync from './components/WearableSync'
-import OAuthCallback from './components/OAuthCallback'
 import NotificationPrompt from './components/NotificationPrompt/NotificationPrompt'
-import VoiceJournal from './components/VoiceJournal'
-import CBTTherapy from './components/CBTTherapy'
-import SocialFeed from './components/SocialFeed'
 import ConditionalAnalytics from './components/ConditionalAnalytics'
 import './App.css'
+
+// Load route screens only when visited so the public landing page stays lightweight.
+const Dashboard = lazy(() => import('./components/Dashboard'))
+const Nutrition = lazy(() => import('./components/Nutrition'))
+const WaterLog = lazy(() => import('./components/WaterLog'))
+const ActivityTracker = lazy(() => import('./components/ActivityTracker'))
+const SleepTracker = lazy(() => import('./components/SleepTracker'))
+const Journal = lazy(() => import('./components/Journal'))
+const AIWellnessHub = lazy(() => import('./components/AIWellnessHub'))
+const HabitsGoals = lazy(() => import('./components/HabitsGoals'))
+const Hobbies = lazy(() => import('./components/Hobbies'))
+const WhatsAppGroups = lazy(() => import('./components/WhatsAppGroups'))
+const SelfLoveCare = lazy(() => import('./components/SelfLoveCare'))
+const MoodTracker = lazy(() => import('./components/MoodTracker'))
+const EmotionInsights = lazy(() => import('./components/EmotionInsights'))
+const Profile = lazy(() => import('./components/Profile'))
+const Notifications = lazy(() => import('./components/Notifications'))
+const PersonalInformation = lazy(() => import('./components/PersonalInformation'))
+const About = lazy(() => import('./components/About'))
+const Contact = lazy(() => import('./components/Contact'))
+const ResetPassword = lazy(() => import('./components/ResetPassword'))
+const WellnessReport = lazy(() => import('./components/WellnessReport'))
+const WearableSync = lazy(() => import('./components/WearableSync'))
+const OAuthCallback = lazy(() => import('./components/OAuthCallback'))
+const VoiceJournal = lazy(() => import('./components/VoiceJournal'))
+const CBTTherapy = lazy(() => import('./components/CBTTherapy'))
+const SocialFeed = lazy(() => import('./components/SocialFeed'))
+
 
 // Protected Route wrapper - redirects to landing if not logged in
 const ProtectedRoute = ({ children }) => {
@@ -183,6 +186,7 @@ function App() {
         <StorageWarning />
         {/* <PWAInstallPrompt /> */} {/* REMOVED - No PWA */}
         <ConditionalAnalytics />
+        <Suspense fallback={<div role="status" style={{ minHeight: '50vh', display: 'grid', placeItems: 'center', color: '#7FB3A8' }}>Loading page...</div>}>
         <Routes>
           {/* Landing page - default route */}
           <Route path="/landing" element={<LandingPage />} />
@@ -232,6 +236,7 @@ function App() {
             </ProtectedRoute>
           } />
         </Routes>
+        </Suspense>
         <InstallAppButton />
       </Router>
     </WellnessProvider>
