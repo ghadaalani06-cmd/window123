@@ -5,6 +5,7 @@ import { initGA, trackPageView } from './utils/googleAnalytics'
 import { isAnalyticsEnabled } from './utils/analyticsFilter'
 import { WellnessProvider } from './context/WellnessContext'
 import LandingPage from './components/LandingPage'
+import InstallAppButton from './components/InstallAppButton'
 import Sidebar from './components/Sidebar'
 import Dashboard from './components/Dashboard'
 import Nutrition from './components/Nutrition'
@@ -231,6 +232,7 @@ function App() {
             </ProtectedRoute>
           } />
         </Routes>
+        <InstallAppButton />
       </Router>
     </WellnessProvider>
   )
