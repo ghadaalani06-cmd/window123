@@ -1,0 +1,66 @@
+import { useEffect, useMemo, useState } from 'react'
+import { Activity, Apple, ArrowRight, Bell, BookHeart, Check, ChevronRight, Droplets, Heart, Leaf, LockKeyhole, LogOut, Menu, Moon, Plus, Sparkles, Sun, UserRound, X } from 'lucide-react'
+
+const read = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key)) ?? fallback } catch { return fallback } }
+const save = (key, value) => localStorage.setItem(key, JSON.stringify(value))
+const today = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })
+
+function AuthModal({ mode, onClose, onMode, onSuccess }) {
+  const [name, setName] = useState('')
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const [error, setError] = useState('')
+  function submit(e) {
+    e.preventDefault()
+    if (!email.includes('@') || password.length < 6) return setError('Enter a valid email and a password with at least 6 characters.')
+    const users = read('window-users', [])
+    if (mode === 'signup') {
+      if (users.some(u => u.email === email)) return setError('An account with this email already exists.')
+      const user = { name: name.trim() || email.split('@')[0], email, password }
+      save('window-users', [...users, user]); save('window-session', { name: user.name, email })
+      onSuccess()
+    } else {
+      const user = users.find(u => u.email === email && u.password === password)
+      if (!user) return setError('We could not find an account with those details. Try signing up first.')
+      save('window-session', { name: user.name, email }); onSuccess()
+    }
+  }
+  return <div className="overlay" onMouseDown={e => e.target === e.currentTarget && onClose()}><section className="auth-card"><button className="close" onClick={onClose} aria-label="Close"><X/></button><div className="brand-mark small"><Sun/></div><p className="eyebrow">A LITTLE SPACE FOR YOU</p><h2>{mode === 'signup' ? 'Create your account' : 'Welcome back'}</h2><p className="muted">{mode === 'signup' ? 'Begin building a kinder, healthier routine.' : 'Your wellbeing journey is right where you left it.'}</p><form onSubmit={submit}>{mode === 'signup' && <label>Your name<input value={name} onChange={e=>setName(e.target.value)} placeholder="Your name" autoComplete="name"/></label>}<label>Email address<input type="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="you@example.com" autoComplete="email" required/></label><label>Password<input type="password" value={password} onChange={e=>setPassword(e.target.value)} placeholder="At least 6 characters" autoComplete={mode === 'signup' ? 'new-password' : 'current-password'} required/></label>{error && <p className="error">{error}</p>}<button className="primary full" type="submit">{mode === 'signup' ? 'Create account' : 'Log in'} <ArrowRight size={17}/></button></form><p className="switch">{mode === 'signup' ? 'Already have an account?' : 'New to Window?'} <button onClick={()=>onMode(mode === 'signup' ? 'login' : 'signup')}>{mode === 'signup' ? 'Log in' : 'Create an account'}</button></p><p className="tiny"><LockKeyhole size={12}/> Demo account data stays in this browser on this device.</p></section></div>
+}
+
+const initialHabits = [{id:1,label:'Drink a glass of water'},{id:2,label:'Take a mindful pause'},{id:3,label:'Move your body'},{id:4,label:'Write one thing you are grateful for'}]
+function App() {
+  const [session,setSession] = useState(()=>read('window-session',null))
+  const [modal,setModal] = useState('')
+  const [page,setPage] = useState('home')
+  const [menu,setMenu] = useState(false)
+  const [water,setWater] = useState(()=>read('window-water',3))
+  const [mood,setMood] = useState(()=>read('window-mood','Calm'))
+  const [habits,setHabits] = useState(()=>read('window-habits',initialHabits.map(x=>({...x,done:false}))))
+  const [journal,setJournal] = useState(()=>read('window-journal',[]))
+  const [entry,setEntry] = useState('')
+  const [sleep,setSleep] = useState(()=>read('window-sleep',8))
+  const [toast,setToast] = useState('')
+  useEffect(()=>save('window-water',water),[water])
+  useEffect(()=>save('window-mood',mood),[mood])
+  useEffect(()=>save('window-habits',habits),[habits])
+  useEffect(()=>save('window-sleep',sleep),[sleep])
+  useEffect(()=>save('window-journal',journal),[journal])
+  const completed = habits.filter(h=>h.done).length
+  const firstName = session?.name?.split(' ')[0] || 'there'
+  const nav = [{id:'home',label:'Overview',icon:Sun},{id:'habits',label:'Habits & goals',icon:Check},{id:'journal',label:'My journal',icon:BookHeart}]
+  function signOut(){localStorage.removeItem('window-session');setSession(null);setPage('home')}
+  function addEntry(e){e.preventDefault();if(!entry.trim())return;setJournal([{id:Date.now(),text:entry.trim(),date:new Date().toLocaleDateString()},...journal]);setEntry('');setToast('Your reflection has been saved.');setTimeout(()=>setToast(''),2500)}
+  const featureCards = [{icon:Droplets,title:'Water',value:water+' / 8 glasses',sub:'Small sips add up',action:()=>setWater(Math.min(8,water+1)),button:'Add a glass',progress:water/8},{icon:Moon,title:'Sleep',value:sleep+' hours',sub:'Rest is productive, too',action:()=>setSleep(sleep>=12?4:sleep+1),button:'Adjust sleep',progress:sleep/12},{icon:Activity,title:'Movement',value:'A fresh start',sub:'Every bit of movement counts',action:()=>setToast('Lovely — make a little time to move today.'),button:'Set an intention',progress:.35}]
+  return <div className="app-shell">
+    <header className="topbar"><button className="brand" onClick={()=>setPage('home')}><span className="brand-mark"><Sun/></span><span>window<span className="brand-dot">.</span></span></button><div className="top-actions">{session ? <><span className="welcome-user"><span className="avatar">{firstName[0]?.toUpperCase()}</span> {firstName}</span><button className="icon-button" aria-label="Log out" onClick={signOut}><LogOut size={18}/></button></> : <><button className="text-button" onClick={()=>setModal('login')}>Log in</button><button className="primary compact" onClick={()=>setModal('signup')}>Sign up</button></>}<button className="icon-button mobile-menu" onClick={()=>setMenu(!menu)} aria-label="Menu">{menu?<X/>:<Menu/>}</button></div></header>
+    {!session ? <main className="landing"><section className="hero"><div className="hero-copy"><p className="eyebrow"><Sparkles size={15}/> YOUR PERSONAL WELLNESS SPACE</p><h1>Make room for<br/><em>your wellbeing.</em></h1><p className="hero-lede">A gentler way to care for your mind and body. Build small habits, notice how you feel, and celebrate the little things.</p><div className="hero-ctas"><button className="primary" onClick={()=>setModal('signup')}>Start your journey <ArrowRight size={17}/></button><button className="text-button" onClick={()=>setModal('login')}>I already have an account</button></div><div className="hero-note"><span className="avatar-stack"><i>✿</i><i>♡</i><i>☼</i></span><span>A calm space to check in with yourself.</span></div></div><div className="hero-art"><div className="sun-disc"><Sun size={82} strokeWidth={1}/></div><div className="floating-note note-one"><Heart size={17}/> Be kind to yourself</div><div className="floating-note note-two"><Leaf size={17}/> One day at a time</div><div className="plant-shape">✿</div></div></section><section className="landing-features"><p className="eyebrow centered">A WHOLE-PERSON APPROACH</p><h2>Wellness, in your own way.</h2><div className="feature-grid"><article><span className="feature-icon peach"><Heart/></span><h3>Mind & mood</h3><p>Make space for your feelings with mindful check-ins and journaling.</p></article><article><span className="feature-icon green"><Apple/></span><h3>Body & energy</h3><p>Keep gentle track of hydration, rest, movement and nourishment.</p></article><article><span className="feature-icon lilac"><Sparkles/></span><h3>Everyday habits</h3><p>Turn small intentions into routines that feel good and last.</p></article></div></section></main> : <><div className={'mobile-nav '+(menu?'show':'')}>{nav.map(n=><button key={n.id} className={page===n.id?'selected':''} onClick={()=>{setPage(n.id);setMenu(false)}}><n.icon size={18}/>{n.label}</button>)}</div><div className="dashboard-layout"><aside className="sidebar"><p className="side-label">YOUR SPACE</p>{nav.map(n=><button key={n.id} className={'side-link '+(page===n.id?'active':'')} onClick={()=>setPage(n.id)}><n.icon size={18}/>{n.label}<ChevronRight size={15}/></button>)}<div className="sidebar-bottom"><div className="sidebar-quote">“Almost everything will work again if you unplug it for a few minutes, including you.”</div><span>— Anne Lamott</span></div></aside><main className="workspace">{page==='home'&&<><div className="page-heading"><div><p className="eyebrow">{today.toUpperCase()}</p><h1>Good day, {firstName} <span className="wave">✿</span></h1><p className="muted">Take a breath. This is your space to check in.</p></div><div className="daily-chip"><Sun size={18}/> A new day, a fresh start</div></div><section className="daily-banner"><div><p className="eyebrow">A GENTLE REMINDER</p><h2>You don't have to do it all.<br/><em>Just begin where you are.</em></h2><p>Small steps are still progress. What matters is showing up for yourself.</p></div><div className="banner-flower">✿</div></section><div className="section-title-row"><div><h2>Your daily check-in</h2><p className="muted">A few little ways to care for yourself.</p></div><button className="subtle-link" onClick={()=>setPage('habits')}>View habits <ArrowRight size={15}/></button></div><div className="tracker-grid">{featureCards.map((c,i)=><article className="tracker-card" key={c.title}><div className="tracker-top"><span className={'feature-icon '+['blue','lilac','peach'][i]}><c.icon/></span><span className="tracker-kicker">{c.title}</span></div><h3>{c.value}</h3><p>{c.sub}</p><div className="progress-track"><span style={{width:(c.progress*100)+'%'}}/></div><button className="tracker-action" onClick={c.action}>{c.button} <Plus size={15}/></button></article>)}</div><section className="mood-card"><div><p className="eyebrow">HOW ARE YOU FEELING?</p><h2>Check in with your mood</h2><p className="muted">There are no right or wrong answers.</p></div><div className="mood-options">{['Great','Happy','Calm','Okay','Low'].map((m,i)=><button key={m} onClick={()=>setMood(m)} className={mood===m?'mood-selected':''}><span>{['☀️','😊','🌿','🌤️','🌧️'][i]}</span>{m}</button>)}</div></section><section className="habit-summary"><div><h2>Today's intentions</h2><p className="muted">{completed} of {habits.length} little steps completed</p></div><button className="subtle-link" onClick={()=>setPage('habits')}>See all <ArrowRight size={15}/></button><div className="mini-habits">{habits.slice(0,3).map(h=><button key={h.id} onClick={()=>setHabits(habits.map(x=>x.id===h.id?{...x,done:!x.done}:x))} className={h.done?'done':''}><span className="check-circle">{h.done&&<Check size={13}/>}</span>{h.label}</button>)}</div></section></>}
+    {page==='habits'&&<><div className="page-heading"><div><p className="eyebrow">GROW AT YOUR OWN PACE</p><h1>Habits & goals</h1><p className="muted">Consistency over perfection. Every little step counts.</p></div></div><section className="content-panel"><div className="section-title-row"><div><h2>Your intentions for today</h2><p className="muted">{completed} of {habits.length} completed</p></div><span className="completion">{Math.round(completed/habits.length*100)}%</span></div><div className="progress-track large"><span style={{width:(completed/habits.length*100)+'%'}}/></div>{habits.map(h=><button key={h.id} className={'habit-row '+(h.done?'done':'')} onClick={()=>setHabits(habits.map(x=>x.id===h.id?{...x,done:!x.done}:x))}><span className="check-circle">{h.done&&<Check size={14}/>}</span>{h.label}<span className="habit-status">{h.done?'Done':'Mark complete'}</span></button>)}</section></>}
+    {page==='journal'&&<><div className="page-heading"><div><p className="eyebrow">A MOMENT FOR YOU</p><h1>My journal</h1><p className="muted">Let your thoughts land somewhere soft.</p></div></div><section className="content-panel"><h2>What's on your mind?</h2><p className="muted">A sentence, a feeling, a small win — it all belongs here.</p><form className="journal-form" onSubmit={addEntry}><textarea value={entry} onChange={e=>setEntry(e.target.value)} placeholder="Today, I'm feeling..." rows="5"/><button className="primary" type="submit">Save reflection <ArrowRight size={16}/></button></form></section><div className="journal-list">{journal.map(j=><article key={j.id} className="journal-entry"><span className="eyebrow">{j.date}</span><p>{j.text}</p></article>)}{journal.length===0&&<p className="muted empty">Your reflections will appear here. Start whenever you're ready.</p>}</div></>}
+    </main></div></>}
+    <footer className="footer"><span>window<span className="brand-dot">.</span> <span>Make room for your wellbeing.</span></span><span>One day at a time ✿</span></footer>
+    {modal&&<AuthModal mode={modal} onClose={()=>setModal('')} onMode={setModal} onSuccess={()=>{setSession(read('window-session',null));setModal('')}}/>}
+    {toast&&<div className="toast">{toast}</div>}
+  </div>
+}
+export default App
