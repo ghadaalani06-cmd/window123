@@ -1,0 +1,20 @@
+{
+  "id": "/",
+  "name": "Find Your Inner Peace",
+  "short_name": "Inner Peace",
+  "description": "Your personal wellness journey companion",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#7FB3A8",
+  "icons": [
+    {
+      "src": "/app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
