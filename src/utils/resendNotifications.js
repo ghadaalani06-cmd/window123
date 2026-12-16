@@ -4,9 +4,17 @@
 
 import { getJSON } from './storage'
 
-// The Resend secret is intentionally kept on the server. The browser cannot
-// determine whether the deployment secret exists; the API reports that clearly.
-export const isResendConfigured = () => true
+// Check configuration through a status endpoint without exposing the secret.
+export const checkResendConfigured = async () => {
+  try {
+    const response = await fetch('/api/email-status')
+    if (!response.ok) return false
+    const data = await response.json()
+    return data.configured === true
+  } catch {
+    return false
+  }
+}
 
 /**
  * Send email notification using Resend (via backend)
