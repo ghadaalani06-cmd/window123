@@ -1,8 +1,9 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, lazy, Suspense } from 'react'
 import { Bell, Check, X, Info, AlertCircle, CheckCircle, Clock, Mail, Send, Smartphone } from 'lucide-react'
 import { sendNotificationEmail, getEmailPreferences, getUserEmail, isEmailJSConfigured } from '../utils/emailNotifications'
 import { sendWellnessNotification, checkResendConfigured } from '../utils/resendNotifications'
-import NotificationSettings from './NotificationSettings/NotificationSettings'
+// Load Firebase push-notification code only when the Push tab is opened.
+const NotificationSettings = lazy(() => import('./NotificationSettings/NotificationSettings'))
 import { useTranslation } from 'react-i18next'
 import './Notifications.css'
 
@@ -270,7 +271,9 @@ const Notifications = () => {
 
       {/* Push Notifications Tab */}
       {activeTab === 'push' && (
-        <NotificationSettings />
+        <Suspense fallback={<div role="status" style={{ padding: '24px', textAlign: 'center' }}>Loading push settings...</div>}>
+          <NotificationSettings />
+        </Suspense>
       )}
 
       {/* Email Settings Tab */}
