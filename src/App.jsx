@@ -45,48 +45,29 @@ const SocialFeed = lazy(() => import('./components/SocialFeed'))
 const ProtectedRoute = ({ children }) => {
   const [user, setUser] = useState(null)
   const [loading, setLoading] = useState(true)
-  const [authChecked, setAuthChecked] = useState(false)
 
   useEffect(() => {
     console.log('🔐 Starting auth check...')
-    let timeoutId
-    
+
+    // Wait for Firebase's initial auth-state event. A short timeout can
+    // incorrectly classify a returning user as signed out on slower devices.
     const unsubscribe = onAuthChange((currentUser) => {
       console.log('🔐 Auth state changed:', currentUser ? 'Logged in' : 'Not logged in')
-      if (currentUser) {
-        console.log('✅ User email:', currentUser.email)
-      }
       setUser(currentUser)
       setLoading(false)
-      setAuthChecked(true)
-      
-      // Clear timeout since we got auth response
-      if (timeoutId) {
-        clearTimeout(timeoutId)
-      }
     })
 
-    // Set a timeout to prevent infinite loading (2 seconds for mobile)
-    timeoutId = setTimeout(() => {
-      console.warn('⚠️ Auth check timeout - finishing loading state')
-      setLoading(false)
-      setAuthChecked(true)
-    }, 2000)
-
-    return () => {
-      unsubscribe()
-      if (timeoutId) clearTimeout(timeoutId)
-    }
+    return () => unsubscribe()
   }, [])
 
   if (loading) {
     return (
-      <div style={{ 
-        display: 'flex', 
+      <div style={{
+        display: 'flex',
         flexDirection: 'column',
-        alignItems: 'center', 
-        justifyContent: 'center', 
-        height: '100vh',
+        alignItems: 'center',
+        justifyContent: 'center',
+        minHeight: '100vh',
         gap: '1rem'
       }}>
         <div style={{
@@ -96,8 +77,8 @@ const ProtectedRoute = ({ children }) => {
           borderTop: '4px solid #7FB3A8',
           borderRadius: '50%',
           animation: 'spin 1s linear infinite'
-        }}></div>
-        <p style={{ fontSize: '16px', color: '#7FB3A8' }}>Loading...</p>
+        }} />
+        <p style={{ fontSize: '16px', color: '#7FB3A8' }}>Restoring your session...</p>
         <style>{`
           @keyframes spin {
             0% { transform: rotate(0deg); }
@@ -107,12 +88,11 @@ const ProtectedRoute = ({ children }) => {
       </div>
     )
   }
-  
+
   if (!user) {
-    console.log('❌ No user found, redirecting to landing')
     return <Navigate to="/landing" replace />
   }
-  
+
   return children
 }
 
