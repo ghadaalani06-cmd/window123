@@ -4,13 +4,9 @@
 
 import { getJSON } from './storage'
 
-const RESEND_API_KEY = import.meta.env.VITE_RESEND_API_KEY || ''
-const FROM_EMAIL = import.meta.env.VITE_RESEND_FROM_EMAIL || 'onboarding@resend.dev'
-
-// Check if Resend is configured
-export const isResendConfigured = () => {
-  return !!RESEND_API_KEY
-}
+// The Resend secret is intentionally kept on the server. The browser cannot
+// determine whether the deployment secret exists; the API reports that clearly.
+export const isResendConfigured = () => true
 
 /**
  * Send email notification using Resend (via backend)
@@ -21,19 +17,9 @@ export const isResendConfigured = () => {
  * @returns {Promise<object>} Result with success status
  */
 export const sendResendEmail = async (toEmail, subject, message, htmlMessage = null) => {
-  if (!isResendConfigured()) {
-    console.warn('Resend API key not configured')
-    return {
-      success: false,
-      error: 'Resend API key not configured. Please set VITE_RESEND_API_KEY in your .env file.'
-    }
-  }
-
   try {
     // Call our backend API instead of Resend directly (avoids CORS issues)
-    const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3001'
-    
-    const response = await fetch(`${API_URL}/api/send-email`, {
+    const response = await fetch('/api/send-email', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json'
@@ -64,14 +50,6 @@ export const sendResendEmail = async (toEmail, subject, message, htmlMessage = n
     }
   } catch (error) {
     console.error('❌ Failed to send email via Resend:', error)
-    
-    // Check if backend server is running
-    if (error.message.includes('fetch')) {
-      return {
-        success: false,
-        error: 'Email server not running. Please start it with: npm run server'
-      }
-    }
     
     return {
       success: false,
@@ -336,15 +314,9 @@ export const getEmailPreferences = () => {
  * Send welcome email
  */
 export const sendWelcomeEmail = async (userEmail, userName) => {
-  if (!isResendConfigured()) {
-    return { success: false, error: 'Resend not configured' }
-  }
-
   try {
     // Call backend API for welcome email
-    const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3001'
-    
-    const response = await fetch(`${API_URL}/api/send-welcome-email`, {
+    const response = await fetch('/api/send-welcome-email', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json'
@@ -361,7 +333,7 @@ export const sendWelcomeEmail = async (userEmail, userName) => {
     console.error('Failed to send welcome email:', error)
     return {
       success: false,
-      error: 'Email server not running. Start with: npm run server'
+      error: error.message || 'Unable to reach the email service. Please try again.'
     }
   }
 }
