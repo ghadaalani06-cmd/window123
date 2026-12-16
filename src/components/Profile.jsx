@@ -427,7 +427,7 @@ const Profile = () => {
                     }
                     
                     // Try Resend first, fallback to EmailJS
-                    if (isResendConfigured()) {
+                    if (resendConfigured) {
                       const { sendWellnessNotification } = await import('../utils/resendNotifications')
                       const result = await sendWellnessNotification(
                         {
