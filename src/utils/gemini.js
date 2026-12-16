@@ -18,8 +18,8 @@ const genAI = {
   })
 }
 
-// Force a single stable model: Gemini 2.5 Flash
-const DEFAULT_MODEL = 'gemini-2.5-flash'
+// Force a single stable model: Gemini 3.5 Flash-Lite
+const DEFAULT_MODEL = 'gemini-3.5-flash-lite'
 
 // Normalize Gemini errors to friendly messages
 const normalizeGeminiError = (error) => {
@@ -32,7 +32,7 @@ const normalizeGeminiError = (error) => {
     return 'Gemini access denied (403). Check billing, model access, and API key permissions.'
   }
   if (status === 401 || message.includes('unauthorized') || message.includes('invalid api key')) {
-    return 'Invalid Gemini API key. Update VITE_GEMINI_API_KEY and restart the app.'
+    return 'Invalid Gemini API key. Check GEMINI_API_KEY in your server environment and redeploy.'
   }
   return error?.message || 'Gemini request failed. Please check your API key and try again.'
 }
