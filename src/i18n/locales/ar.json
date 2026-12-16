@@ -267,9 +267,7 @@
       "button": "تسجيل الدخول",
       "signing": "جاري تسجيل الدخول...",
       "noAccount": "ليس لديك حساب؟",
-      "signUpLink": "إنشاء حساب",
-      "or": "أو",
-      "continueWithGoogle": "المتابعة مع جوجل"
+      "signUpLink": "إنشاء حساب"
     },
     "signUp": {
       "title": "إنشاء حساب",
@@ -286,8 +284,6 @@
       "creating": "جاري إنشاء الحساب...",
       "haveAccount": "لديك حساب بالفعل؟",
       "signInLink": "تسجيل الدخول",
-      "or": "أو",
-      "continueWithGoogle": "المتابعة مع جوجل",
       "passwordMatch": "كلمات المرور متطابقة"
     },
     "forgotPassword": {
