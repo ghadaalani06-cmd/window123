@@ -29,6 +29,8 @@ const MoodTracker = lazy(() => import('./components/MoodTracker'))
 const EmotionInsights = lazy(() => import('./components/EmotionInsights'))
 const Profile = lazy(() => import('./components/Profile'))
 const PersonalInformation = lazy(() => import('./components/PersonalInformation'))
+const Notifications = lazy(() => import('./components/Notifications'))
+const RouteErrorBoundary = lazy(() => import('./components/RouteErrorBoundary'))
 const About = lazy(() => import('./components/About'))
 const Contact = lazy(() => import('./components/Contact'))
 const ResetPassword = lazy(() => import('./components/ResetPassword'))
@@ -200,7 +202,7 @@ function App() {
                     <Route path="/wellness/mood" element={<MoodTracker />} />
                     <Route path="/profile" element={<Profile />} />
                     <Route path="/profile/personal-info" element={<PersonalInformation />} />
-                    <Route path="/notifications" element={<Navigate to="/dashboard" replace />} />
+                    <Route path="/notifications" element={<RouteErrorBoundary><Notifications /></RouteErrorBoundary>}
                     <Route path="/info/about" element={<About />} />
                     <Route path="/info/contact" element={<Contact />} />
                     <Route path="/wellness-report" element={<WellnessReport />} />
