@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import { User, Save, Calendar, Activity, Target } from 'lucide-react'
 import { getJSON, setJSON } from '../utils/storage'
-import { onAuthChange } from '../utils/firebaseAuth'
+import { onAuthChange, getCurrentUser } from '../utils/firebaseAuth'
 import { db } from '../utils/firebase'
 import { doc, onSnapshot, setDoc, serverTimestamp } from 'firebase/firestore'
 import { useTranslation } from 'react-i18next'
@@ -66,24 +66,25 @@ const PersonalInformation = () => {
     try {
       // Save locally for offline access and to the signed-in user's shared cloud profile.
       setJSON('personalInformation', formData)
-      const user = await new Promise((resolve) => {
-        const unsubscribe = onAuthChange((currentUser) => {
-          unsubscribe()
-          resolve(currentUser)
-        })
-      })
-      if (!user) throw new Error('You must be signed in to save personal information.')
+      const user = getCurrentUser()
+      if (!user) throw new Error('Your session has expired. Please sign in again.')
 
-      await setDoc(doc(db, 'users', user.uid, 'appData', 'wellness'), {
-        personalInformation: formData,
-        updatedAt: serverTimestamp()
-      }, { merge: true })
+      // Stop the spinner and show a useful message if Firestore cannot respond.
+      await Promise.race([
+        setDoc(doc(db, 'users', user.uid, 'appData', 'wellness'), {
+          personalInformation: formData,
+          updatedAt: serverTimestamp()
+        }, { merge: true }),
+        new Promise((_, reject) => {
+          setTimeout(() => reject(new Error('Cloud save timed out. Check your internet connection and Firestore security rules, then try again.')), 15000)
+        })
+      ])
 
       setSaveSuccess(true)
       setTimeout(() => setSaveSuccess(false), 3000)
     } catch (error) {
       console.error('Failed to save personal information:', error)
-      alert('Failed to save. Please try again.')
+      alert(error.message || 'Failed to save. Please try again.')
     } finally {
       setIsSaving(false)
     }
