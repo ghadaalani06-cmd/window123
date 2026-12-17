@@ -157,10 +157,12 @@ export const WellnessProvider = ({ children }) => {
     }
     lastCloudData.current = JSON.stringify(cloudData)
 
+    // Merge so other sections (such as personalInformation) in this shared
+    // document are preserved when wellness data changes.
     setDoc(doc(db, 'users', cloudUid, 'appData', 'wellness'), {
       ...cloudData,
       updatedAt: serverTimestamp()
-    }).catch(error => console.error('Could not sync wellness data to cloud:', error))
+    }, { merge: true }).catch(error => console.error('Could not sync wellness data to cloud:', error))
   }, [cloudUid, cloudReady, waterIntake, activities, sleepLogs, moodLogs, journalEntries, nutrition, habits, hobbies, affirmations, gratitudeEntries, selfCareActivities])
 
   // Save to storage whenever state changes
