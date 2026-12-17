@@ -8,7 +8,14 @@ export default defineConfig({
     // PWA plugin disabled - regular web app only
   ],
   define: {
-    'process.env': {}
+    'process.env': {},
+    // EmailJS template IDs are public browser configuration. Map the
+    // unprefixed Vercel variable to the Vite-exposed name at build time.
+    'import.meta.env.VITE_EMAILJS_TEMPLATE_ID': JSON.stringify(
+      process.env.EMAILJS_TEMPLATE_ID ||
+      process.env.VITE_EMAILJS_TEMPLATE_ID ||
+      'template_9iv1fkg'
+    )
   },
   base: '/',
   build: {
