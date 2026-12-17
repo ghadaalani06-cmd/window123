@@ -1,5 +1,8 @@
 import { createContext, useContext, useState, useEffect } from 'react'
 import { getJSON, setJSON } from '../utils/storage'
+import { onAuthChange } from '../utils/firebaseAuth'
+import { db } from '../utils/firebase'
+import { doc, getDoc, setDoc, serverTimestamp } from 'firebase/firestore'
 
 const WellnessContext = createContext()
 
@@ -12,6 +15,9 @@ export const useWellness = () => {
 }
 
 export const WellnessProvider = ({ children }) => {
+  const [cloudUid, setCloudUid] = useState(null)
+  const [cloudReady, setCloudReady] = useState(false)
+
   const [waterIntake, setWaterIntake] = useState(() => {
     return getJSON('waterIntake', { glasses: 0, goal: 8, entries: [] })
   })
@@ -63,6 +69,58 @@ export const WellnessProvider = ({ children }) => {
   const [selfCareActivities, setSelfCareActivities] = useState(() => {
     return getJSON('selfCareActivities', [])
   })
+
+  // Restore the signed-in user's wellness profile from Firestore, then keep it synced.
+  useEffect(() => {
+    let cancelled = false
+    const unsubscribe = onAuthChange(async (user) => {
+      setCloudReady(false)
+      setCloudUid(user?.uid || null)
+      if (!user) {
+        setCloudReady(true)
+        return
+      }
+      try {
+        const ref = doc(db, 'users', user.uid, 'appData', 'wellness')
+        const snapshot = await getDoc(ref)
+        if (cancelled) return
+        if (snapshot.exists()) {
+          const data = snapshot.data()
+          if (data.waterIntake !== undefined) setWaterIntake(data.waterIntake)
+          if (data.activities !== undefined) setActivities(data.activities)
+          if (data.sleepLogs !== undefined) setSleepLogs(data.sleepLogs)
+          if (data.moodLogs !== undefined) setMoodLogs(data.moodLogs)
+          if (data.journalEntries !== undefined) setJournalEntries(data.journalEntries)
+          if (data.nutrition !== undefined) setNutrition(data.nutrition)
+          if (data.habits !== undefined) setHabits(data.habits)
+          if (data.hobbies !== undefined) setHobbies(data.hobbies)
+          if (data.affirmations !== undefined) setAffirmations(data.affirmations)
+          if (data.gratitudeEntries !== undefined) setGratitudeEntries(data.gratitudeEntries)
+          if (data.selfCareActivities !== undefined) setSelfCareActivities(data.selfCareActivities)
+        } else {
+          await setDoc(ref, {
+            waterIntake, activities, sleepLogs, moodLogs, journalEntries, nutrition,
+            habits, hobbies, affirmations, gratitudeEntries, selfCareActivities,
+            updatedAt: serverTimestamp()
+          })
+        }
+        if (!cancelled) setCloudReady(true)
+      } catch (error) {
+        console.error('Could not restore wellness data from cloud:', error)
+        if (!cancelled) setCloudReady(true)
+      }
+    })
+    return () => { cancelled = true; unsubscribe() }
+  }, [])
+
+  useEffect(() => {
+    if (!cloudUid || !cloudReady) return
+    setDoc(doc(db, 'users', cloudUid, 'appData', 'wellness'), {
+      waterIntake, activities, sleepLogs, moodLogs, journalEntries, nutrition,
+      habits, hobbies, affirmations, gratitudeEntries, selfCareActivities,
+      updatedAt: serverTimestamp()
+    }).catch(error => console.error('Could not sync wellness data to cloud:', error))
+  }, [cloudUid, cloudReady, waterIntake, activities, sleepLogs, moodLogs, journalEntries, nutrition, habits, hobbies, affirmations, gratitudeEntries, selfCareActivities])
 
   // Save to storage whenever state changes
   useEffect(() => {
