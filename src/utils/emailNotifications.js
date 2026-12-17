@@ -92,10 +92,16 @@ export const sendEmailNotification = async (email, subject, message, notificatio
     return { success: true, emailData, response }
   } catch (error) {
     console.error('Failed to send email:', error)
-    return { 
-      success: false, 
-      error: error.message || 'Failed to send email. Please check your EmailJS configuration.',
-      details: error.text || error
+    const providerMessage = error?.text || error?.message || 'Unknown EmailJS error'
+    const status = error?.status ? ` (HTTP ${error.status})` : ''
+    return {
+      success: false,
+      error: `EmailJS rejected the request${status}: ${providerMessage}`,
+      details: {
+        status: error?.status || null,
+        text: error?.text || null,
+        message: error?.message || null
+      }
     }
   }
 }
