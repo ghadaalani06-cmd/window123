@@ -69,22 +69,29 @@ const PersonalInformation = () => {
       const user = getCurrentUser()
       if (!user) throw new Error('Your session has expired. Please sign in again.')
 
-      // Stop the spinner and show a useful message if Firestore cannot respond.
-      await Promise.race([
+      // Bound the wait, but clear the timer as soon as Firestore responds.
+      await new Promise((resolve, reject) => {
+        const timeoutId = setTimeout(() => {
+          reject(new Error('Firestore did not confirm the save within 15 seconds. Check your connection and confirm that the deployed Firestore rules allow this signed-in user to write to users/{uid}/appData/wellness.'))
+        }, 15000)
+
         setDoc(doc(db, 'users', user.uid, 'appData', 'wellness'), {
           personalInformation: formData,
           updatedAt: serverTimestamp()
-        }, { merge: true }),
-        new Promise((_, reject) => {
-          setTimeout(() => reject(new Error('Cloud save timed out. Check your internet connection and Firestore security rules, then try again.')), 15000)
+        }, { merge: true }).then((result) => {
+          clearTimeout(timeoutId)
+          resolve(result)
+        }).catch((error) => {
+          clearTimeout(timeoutId)
+          reject(error)
         })
-      ])
+      })
 
       setSaveSuccess(true)
       setTimeout(() => setSaveSuccess(false), 3000)
     } catch (error) {
       console.error('Failed to save personal information:', error)
-      alert(error.message || 'Failed to save. Please try again.')
+      alert([error.code, error.message].filter(Boolean).join(': ') || 'Failed to save. Please try again.')
     } finally {
       setIsSaving(false)
     }
