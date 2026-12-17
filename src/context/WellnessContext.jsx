@@ -1,8 +1,8 @@
-import { createContext, useContext, useState, useEffect } from 'react'
+import { createContext, useContext, useState, useEffect, useRef } from 'react'
 import { getJSON, setJSON } from '../utils/storage'
 import { onAuthChange } from '../utils/firebaseAuth'
 import { db } from '../utils/firebase'
-import { doc, getDoc, setDoc, serverTimestamp } from 'firebase/firestore'
+import { doc, onSnapshot, setDoc, serverTimestamp } from 'firebase/firestore'
 import { createNotification } from '../utils/cloudNotifications'
 
 const notify = (title, message, type = 'success') => {
@@ -75,22 +75,53 @@ export const WellnessProvider = ({ children }) => {
     return getJSON('selfCareActivities', [])
   })
 
-  // Restore the signed-in user's wellness profile from Firestore, then keep it synced.
+  // Listen to the signed-in user's cloud profile so updates appear on every device.
+  const lastCloudData = useRef(null)
+
   useEffect(() => {
-    let cancelled = false
-    const unsubscribe = onAuthChange(async (user) => {
+    let unsubscribeWellness = null
+
+    const unsubscribeAuth = onAuthChange((user) => {
+      if (unsubscribeWellness) {
+        unsubscribeWellness()
+        unsubscribeWellness = null
+      }
+
       setCloudReady(false)
       setCloudUid(user?.uid || null)
+      lastCloudData.current = null
+
       if (!user) {
         setCloudReady(true)
         return
       }
-      try {
-        const ref = doc(db, 'users', user.uid, 'appData', 'wellness')
-        const snapshot = await getDoc(ref)
-        if (cancelled) return
-        if (snapshot.exists()) {
-          const data = snapshot.data()
+
+      const ref = doc(db, 'users', user.uid, 'appData', 'wellness')
+      unsubscribeWellness = onSnapshot(ref, (snapshot) => {
+        if (!snapshot.exists()) {
+          setCloudReady(true)
+          return
+        }
+
+        const data = snapshot.data()
+        const cloudData = {
+          waterIntake: data.waterIntake,
+          activities: data.activities,
+          sleepLogs: data.sleepLogs,
+          moodLogs: data.moodLogs,
+          journalEntries: data.journalEntries,
+          nutrition: data.nutrition,
+          habits: data.habits,
+          hobbies: data.hobbies,
+          affirmations: data.affirmations,
+          gratitudeEntries: data.gratitudeEntries,
+          selfCareActivities: data.selfCareActivities
+        }
+        const serialized = JSON.stringify(cloudData)
+
+        // Ignore our own write acknowledgements and unchanged snapshots.
+        if (serialized !== lastCloudData.current) {
+          lastCloudData.current = serialized
           if (data.waterIntake !== undefined) setWaterIntake(data.waterIntake)
           if (data.activities !== undefined) setActivities(data.activities)
           if (data.sleepLogs !== undefined) setSleepLogs(data.sleepLogs)
@@ -103,20 +134,31 @@ export const WellnessProvider = ({ children }) => {
           if (data.gratitudeEntries !== undefined) setGratitudeEntries(data.gratitudeEntries)
           if (data.selfCareActivities !== undefined) setSelfCareActivities(data.selfCareActivities)
         }
-        if (!cancelled) setCloudReady(true)
-      } catch (error) {
-        console.error('Could not restore wellness data from cloud:', error)
-        if (!cancelled) setCloudReady(true)
-      }
+
+        setCloudReady(true)
+      }, (error) => {
+        console.error('Could not listen to wellness data in Firestore:', error)
+        setCloudReady(false)
+      })
     })
-    return () => { cancelled = true; unsubscribe() }
+
+    return () => {
+      if (unsubscribeWellness) unsubscribeWellness()
+      unsubscribeAuth()
+    }
   }, [])
 
   useEffect(() => {
     if (!cloudUid || !cloudReady) return
-    setDoc(doc(db, 'users', cloudUid, 'appData', 'wellness'), {
+
+    const cloudData = {
       waterIntake, activities, sleepLogs, moodLogs, journalEntries, nutrition,
-      habits, hobbies, affirmations, gratitudeEntries, selfCareActivities,
+      habits, hobbies, affirmations, gratitudeEntries, selfCareActivities
+    }
+    lastCloudData.current = JSON.stringify(cloudData)
+
+    setDoc(doc(db, 'users', cloudUid, 'appData', 'wellness'), {
+      ...cloudData,
       updatedAt: serverTimestamp()
     }).catch(error => console.error('Could not sync wellness data to cloud:', error))
   }, [cloudUid, cloudReady, waterIntake, activities, sleepLogs, moodLogs, journalEntries, nutrition, habits, hobbies, affirmations, gratitudeEntries, selfCareActivities])
