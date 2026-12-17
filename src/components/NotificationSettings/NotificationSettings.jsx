@@ -109,7 +109,7 @@ const NotificationSettings = () => {
     
     try {
       // Delete old token
-      deleteFCMToken();
+      await deleteFCMToken();
       
       // Get new token
       const newToken = await getFCMToken();
