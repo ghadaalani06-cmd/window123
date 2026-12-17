@@ -200,9 +200,9 @@ function App() {
                     <Route path="/community/whatsapp-groups" element={<WhatsAppGroups />} />
                     <Route path="/wellness/self-love" element={<SelfLoveCare />} />
                     <Route path="/wellness/mood" element={<MoodTracker />} />
-                    <Route path="/profile" element={<Profile />} />
+                    <Route path="/profile" element={<RouteErrorBoundary><Profile /></RouteErrorBoundary>} />
                     <Route path="/profile/personal-info" element={<PersonalInformation />} />
-                    <Route path="/notifications" element={<RouteErrorBoundary><Notifications /></RouteErrorBoundary>}
+                    <Route path="/notifications" element={<RouteErrorBoundary><Notifications /></RouteErrorBoundary>} />
                     <Route path="/info/about" element={<About />} />
                     <Route path="/info/contact" element={<Contact />} />
                     <Route path="/wellness-report" element={<WellnessReport />} />
