@@ -5,7 +5,7 @@ importScripts('https://www.gstatic.com/firebasejs/10.7.1/firebase-messaging-comp
 
 // Firebase configuration
 const firebaseConfig = {
-  apiKey: "REDACTED_API_KEY",
+  apiKey: "AIzaSyC9cetovv4C_j0_MCCqGf-RmgFMI-12ceI",
   authDomain: "find-a1709.firebaseapp.com",
   projectId: "find-a1709",
   storageBucket: "find-a1709.firebasestorage.app",
