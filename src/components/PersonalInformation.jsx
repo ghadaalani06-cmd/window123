@@ -1,6 +1,9 @@
 import { useState, useEffect } from 'react'
 import { User, Save, Calendar, Activity, Target } from 'lucide-react'
 import { getJSON, setJSON } from '../utils/storage'
+import { onAuthChange } from '../utils/firebaseAuth'
+import { db } from '../utils/firebase'
+import { doc, onSnapshot, setDoc, serverTimestamp } from 'firebase/firestore'
 import { useTranslation } from 'react-i18next'
 import './PersonalInformation.css'
 
@@ -21,10 +24,29 @@ const PersonalInformation = () => {
   const [saveSuccess, setSaveSuccess] = useState(false)
 
   useEffect(() => {
-    // Load saved data on mount
-    const saved = getJSON('personalInformation')
-    if (saved) {
-      setFormData(saved)
+    let unsubscribeProfile = null
+    const unsubscribeAuth = onAuthChange((user) => {
+      if (unsubscribeProfile) {
+        unsubscribeProfile()
+        unsubscribeProfile = null
+      }
+      if (!user) return
+
+      const profileRef = doc(db, 'users', user.uid, 'appData', 'wellness')
+      unsubscribeProfile = onSnapshot(profileRef, (snapshot) => {
+        const cloudProfile = snapshot.data()?.personalInformation
+        if (cloudProfile) {
+          setFormData(cloudProfile)
+          setJSON('personalInformation', cloudProfile)
+        }
+      }, (error) => {
+        console.error('Could not load personal information from cloud:', error)
+      })
+    })
+
+    return () => {
+      if (unsubscribeProfile) unsubscribeProfile()
+      unsubscribeAuth()
     }
   }, [])
 
@@ -42,12 +64,21 @@ const PersonalInformation = () => {
     setSaveSuccess(false)
 
     try {
-      // Simulate API call
-      await new Promise(resolve => setTimeout(resolve, 500))
-      
-      // Save to storage
+      // Save locally for offline access and to the signed-in user's shared cloud profile.
       setJSON('personalInformation', formData)
-      
+      const user = await new Promise((resolve) => {
+        const unsubscribe = onAuthChange((currentUser) => {
+          unsubscribe()
+          resolve(currentUser)
+        })
+      })
+      if (!user) throw new Error('You must be signed in to save personal information.')
+
+      await setDoc(doc(db, 'users', user.uid, 'appData', 'wellness'), {
+        personalInformation: formData,
+        updatedAt: serverTimestamp()
+      }, { merge: true })
+
       setSaveSuccess(true)
       setTimeout(() => setSaveSuccess(false), 3000)
     } catch (error) {
