@@ -19,16 +19,26 @@ const Profile = () => {
     'Nutrition Expert': 'nutritionExpert'
   }
   
+  const currentUser = getCurrentUser()
   const [user] = useState({
-    name: 'John Doe',
-    email: 'ghadaabdulaziz1@gmail.com',
+    name: currentUser?.displayName || currentUser?.email?.split('@')[0] || 'Your profile',
+    email: currentUser?.email || '',
     memberSince: '2024-01-15',
     goalsCompleted: 12,
     currentStreak: 7,
     achievements: ['First Week Complete', 'Meditation Master', 'Nutrition Expert']
   })
 
-  const [emailPrefs, setEmailPrefs] = useState(getEmailPreferences())
+  const [emailPrefs, setEmailPrefs] = useState(() => {
+    const defaults = {
+      enabled: true,
+      email: currentUser?.email || '',
+      types: { goal: true, reminder: true, achievement: true, report: true, insight: true, warning: true },
+      frequency: 'immediate'
+    }
+    const saved = getEmailPreferences() || {}
+    return { ...defaults, ...saved, types: { ...defaults.types, ...(saved.types || {}) } }
+  })
   const [resendConfigured, setResendConfigured] = useState(false)
   const [showEmailSettings, setShowEmailSettings] = useState(false)
   const [profileImage, setProfileImage] = useState(null)
