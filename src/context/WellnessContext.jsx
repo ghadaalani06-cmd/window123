@@ -3,6 +3,11 @@ import { getJSON, setJSON } from '../utils/storage'
 import { onAuthChange } from '../utils/firebaseAuth'
 import { db } from '../utils/firebase'
 import { doc, getDoc, setDoc, serverTimestamp } from 'firebase/firestore'
+import { createNotification } from '../utils/cloudNotifications'
+
+const notify = (title, message, type = 'success') => {
+  createNotification({ title, message, type }).catch(error => console.warn('Notification could not be saved:', error))
+}
 
 const WellnessContext = createContext()
 
@@ -97,12 +102,6 @@ export const WellnessProvider = ({ children }) => {
           if (data.affirmations !== undefined) setAffirmations(data.affirmations)
           if (data.gratitudeEntries !== undefined) setGratitudeEntries(data.gratitudeEntries)
           if (data.selfCareActivities !== undefined) setSelfCareActivities(data.selfCareActivities)
-        } else {
-          await setDoc(ref, {
-            waterIntake, activities, sleepLogs, moodLogs, journalEntries, nutrition,
-            habits, hobbies, affirmations, gratitudeEntries, selfCareActivities,
-            updatedAt: serverTimestamp()
-          })
         }
         if (!cancelled) setCloudReady(true)
       } catch (error) {
@@ -184,6 +183,7 @@ export const WellnessProvider = ({ children }) => {
   }
 
   const addWaterEntry = (entry) => {
+    notify('Water logged', 'Your water intake has been recorded.')
     setWaterIntake(prev => ({
       ...prev,
       entries: [entry, ...prev.entries],
@@ -192,6 +192,7 @@ export const WellnessProvider = ({ children }) => {
   }
 
   const addActivity = (activity) => {
+    notify('Activity logged', 'Your activity has been saved.')
     console.log('➕ Adding activity:', activity)
     setActivities(prev => {
       const updated = [activity, ...prev]
@@ -211,6 +212,7 @@ export const WellnessProvider = ({ children }) => {
   }
 
   const addSleepLog = (log) => {
+    notify('Sleep logged', 'Your sleep entry has been saved.')
     setSleepLogs(prev => [log, ...prev])
   }
 
@@ -225,6 +227,7 @@ export const WellnessProvider = ({ children }) => {
   }
 
   const addMoodLog = (mood) => {
+    notify('Mood check-in saved', 'Your mood entry has been recorded.', 'info')
     setMoodLogs(prev => [mood, ...prev])
   }
 
@@ -239,6 +242,7 @@ export const WellnessProvider = ({ children }) => {
   }
 
   const addJournalEntry = (entry) => {
+    notify('Journal entry saved', 'Your new journal entry is ready whenever you need it.')
     setJournalEntries(prev => [entry, ...prev])
   }
 
@@ -253,6 +257,7 @@ export const WellnessProvider = ({ children }) => {
   }
 
   const addNutritionEntry = (entry) => {
+    notify('Nutrition logged', 'Your food entry has been recorded.')
     setNutrition(prev => ({
       ...prev,
       calories: prev.calories + (entry.calories || 0),
