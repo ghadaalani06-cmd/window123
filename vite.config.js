@@ -20,7 +20,7 @@ export default defineConfig({
     'import.meta.env.VITE_EMAILJS_SERVICE_ID': JSON.stringify(
       process.env.EMAILJS_SERVICE_ID ||
       process.env.VITE_EMAILJS_SERVICE_ID ||
-      'service_g1jubhp'
+      'service_k2k5iem'
     )
   },
   base: '/',
