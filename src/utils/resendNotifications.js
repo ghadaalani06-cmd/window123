@@ -16,6 +16,9 @@ export const checkResendConfigured = async () => {
   }
 }
 
+// Backwards-compatible name used by older components and the default export.
+export const isResendConfigured = checkResendConfigured
+
 /**
  * Send email notification using Resend (via backend)
  * @param {string} toEmail - Recipient email
