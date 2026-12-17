@@ -15,6 +15,12 @@ export default defineConfig({
       process.env.EMAILJS_TEMPLATE_ID ||
       process.env.VITE_EMAILJS_TEMPLATE_ID ||
       'template_9iv1fkg'
+    ),
+    // Allow the unprefixed Vercel service ID variable too.
+    'import.meta.env.VITE_EMAILJS_SERVICE_ID': JSON.stringify(
+      process.env.EMAILJS_SERVICE_ID ||
+      process.env.VITE_EMAILJS_SERVICE_ID ||
+      'service_g1jubhp'
     )
   },
   base: '/',
