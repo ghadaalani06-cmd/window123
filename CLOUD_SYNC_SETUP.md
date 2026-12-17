@@ -9,11 +9,10 @@ The repository includes `firebase.json` and `firestore.rules`. Deploy the rules 
 ```bash
 npm install
 npx firebase-tools login
-npx firebase-tools use find-a1709
-npx firebase-tools deploy --only firestore:rules
+npx firebase-tools deploy --project find-a1709 --only firestore:rules
 ```
 
-If Firebase CLI asks to initialize the project, do not overwrite the existing app configuration; select the existing project `find-a1709`.
+If prompted to initialize anything, do not overwrite the existing app configuration; deploy the rules to the existing project `find-a1709`.
 
 The rules restrict each user's wellness data, notification records, and push-device records to that signed-in Firebase UID. Do not replace them with public read/write rules.
 
