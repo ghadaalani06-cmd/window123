@@ -24,6 +24,7 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
       { label: t('sidebar.nutrition'), path: '/body/nutrition' },
       { label: t('sidebar.waterLog'), path: '/body/water' },
       { icon: Activity, label: t('sidebar.activity'), path: '/body/activity' },
+      { icon: Activity, label: i18n.language?.startsWith('ar') ? 'فيديوهات التمارين' : 'Exercise videos', path: '/body/exercise-videos' },
       { icon: Moon, label: t('sidebar.sleep'), path: '/body/sleep' }
     ]},
     { icon: Heart, label: t('nav.wellness'), children: [
