@@ -1,0 +1,28 @@
+.mental-articles-page{max-width:1180px;margin:0 auto;padding:34px 28px 56px;color:var(--text-primary,#243b37)}
+.mental-articles-hero{padding:34px 30px 30px;border-radius:24px;background:linear-gradient(135deg,#eaf5f1,#f5f7ed);text-align:center;margin-bottom:26px}
+.mental-articles-icon{width:54px;height:54px;border-radius:17px;background:#fff;color:#528f80;display:grid;place-items:center;margin:0 auto 14px}
+.mental-articles-eyebrow{font-size:12px;font-weight:800;letter-spacing:1.5px;color:#528f80;margin:0 0 10px}
+.mental-articles-hero h1{font-size:clamp(26px,4vw,38px);line-height:1.2;margin:0 auto 12px;color:#294b43}
+.mental-articles-subtitle{max-width:650px;margin:0 auto;color:#5d716b;line-height:1.65}
+.mental-articles-tools{display:flex;flex-direction:column;gap:16px;margin:24px 0}
+.mental-articles-search{display:flex;align-items:center;gap:10px;max-width:560px;width:100%;padding:12px 15px;border:1px solid #dce7e2;border-radius:13px;background:#fff;color:#668078}
+.mental-articles-search input{border:0;outline:0;min-width:0;flex:1;font:inherit;color:#294b43;background:transparent}
+.mental-articles-categories{display:flex;gap:9px;flex-wrap:wrap}
+.mental-articles-categories button{border:1px solid #dce7e2;border-radius:999px;padding:8px 15px;background:#fff;color:#526b64;cursor:pointer;font:inherit;font-size:13px}
+.mental-articles-categories button.active{background:#528f80;border-color:#528f80;color:#fff}
+.mental-articles-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:17px}
+.mental-article-card{background:#fff;border:1px solid #e2ebe7;border-radius:17px;padding:21px;display:flex;flex-direction:column;min-height:245px;box-shadow:0 5px 18px rgba(36,70,60,.045)}
+.mental-article-card-top,.mental-article-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#638077;font-size:12px}
+.mental-article-card-top span:last-child,.mental-article-meta span:last-child{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.mental-article-card h2{font-size:19px;line-height:1.35;margin:17px 0 9px;color:#294b43}
+.mental-article-card p{font-size:14px;line-height:1.65;color:#65766f;margin:0 0 18px}
+.mental-article-card button{margin-top:auto;align-self:flex-start;border:0;background:transparent;color:#438575;font:inherit;font-weight:700;cursor:pointer;padding:5px 0}
+.mental-article-reader{max-width:800px;margin:0 auto;background:#fff;border:1px solid #e2ebe7;border-radius:18px;padding:clamp(20px,4vw,38px);box-shadow:0 5px 18px rgba(36,70,60,.045)}
+.mental-article-back{display:inline-flex;align-items:center;gap:8px;border:0;background:transparent;color:#438575;font:inherit;font-weight:700;cursor:pointer;margin-bottom:24px;padding:0}
+.mental-article-reader h2{font-size:20px;color:#294b43;margin:27px 0 8px}
+.mental-article-reader section p{font-size:15px;line-height:1.8;color:#586d65;margin:0}
+.mental-article-source{display:flex;flex-direction:column;gap:8px;padding:17px;margin-top:28px;background:#f1f7f4;border-radius:12px;font-size:14px;color:#365c51}
+.mental-article-source a{color:#347d6c;overflow-wrap:anywhere}
+.mental-article-disclaimer{font-size:12px;line-height:1.6;color:#7a8983;margin:22px 0 0}
+.mental-articles-empty{grid-column:1/-1;text-align:center;color:#71827b;padding:36px}
+@media(max-width:600px){.mental-articles-page{padding:20px 14px 40px}.mental-articles-hero{padding:26px 17px}.mental-article-card{min-height:0}}
