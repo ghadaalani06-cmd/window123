@@ -21,6 +21,7 @@ const ActivityTracker = lazy(() => import('./components/ActivityTracker'))
 const SleepTracker = lazy(() => import('./components/SleepTracker'))
 const Journal = lazy(() => import('./components/Journal'))
 const MeditationVideos = lazy(() => import('./components/MeditationVideos'))
+const PhysicalExerciseVideos = lazy(() => import('./components/PhysicalExerciseVideos'))
 const MentalHealthArticles = lazy(() => import('./components/MentalHealthArticles'))
 const AIWellnessHub = lazy(() => import('./components/AIWellnessHub'))
 const HabitsGoals = lazy(() => import('./components/HabitsGoals'))
@@ -197,6 +198,7 @@ function App() {
                     <Route path="/body/nutrition" element={<Nutrition />} />
                     <Route path="/body/water" element={<WaterLog />} />
                     <Route path="/body/activity" element={<ActivityTracker />} />
+                    <Route path="/body/exercise-videos" element={<PhysicalExerciseVideos />} />
                     <Route path="/body/sleep" element={<SleepTracker />} />
                     <Route path="/ai-hub" element={<AIWellnessHub />} />
                     <Route path="/habits-goals" element={<HabitsGoals />} />
