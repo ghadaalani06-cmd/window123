@@ -25,6 +25,15 @@ const videos = [
     source: 'https://www.youtube.com/watch?v=1JFK10uxqkk'
   },
   {
+    id: 'UGWR5Bu8A6Q',
+    title: 'Guided Sleep Meditation — Pure Deep Relaxation',
+    creator: 'The Honest Guys',
+    duration: 'Guided sleep session',
+    category: 'Sleep & relaxation',
+    description: 'A gentle guided relaxation session designed for winding down before sleep.',
+    source: 'https://www.youtube.com/watch?v=UGWR5Bu8A6Q'
+  },
+  {
     id: 'tCpG2VkOjW8',
     title: 'Guided Mindfulness Meditation for Joy',
     creator: 'MindfulPeace',
