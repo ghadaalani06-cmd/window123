@@ -1,0 +1,118 @@
+.meditation-videos-page {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 2rem;
+  color: var(--text-primary);
+}
+.meditation-hero {
+  padding: clamp(1.5rem, 4vw, 3rem);
+  margin-bottom: 2rem;
+  border-radius: 24px;
+  background: linear-gradient(125deg, rgba(127,179,168,.22), rgba(184,168,211,.24));
+}
+.meditation-eyebrow, .meditation-kicker {
+  display: block;
+  color: var(--primary-color);
+  font-size: .75rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.meditation-hero h1 { margin: .65rem 0; font-size: clamp(1.8rem, 4vw, 2.6rem); }
+.meditation-hero p, .meditation-section-heading p { color: var(--text-secondary); margin: 0; line-height: 1.65; }
+.meditation-player-section, .meditation-library {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  margin-bottom: 1.5rem;
+  box-shadow: var(--shadow-sm);
+}
+.meditation-section-heading, .meditation-library-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+.meditation-section-heading h2, .meditation-library-heading h2 { margin: .35rem 0; font-size: 1.25rem; }
+.meditation-youtube-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  color: var(--primary-color);
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.meditation-video-frame {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #101713;
+}
+.meditation-video-frame iframe { width: 100%; height: 100%; border: 0; }
+.meditation-video-description { color: var(--text-secondary); line-height: 1.65; margin: 1rem 0 0; }
+.meditation-search {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  width: min(100%, 310px);
+  padding: .7rem .85rem;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  color: var(--text-secondary);
+}
+.meditation-search input { width: 100%; min-width: 0; border: 0; outline: 0; color: var(--text-primary); background: transparent; }
+.meditation-filters { display: flex; flex-wrap: wrap; gap: .55rem; margin-bottom: 1.25rem; }
+.meditation-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .6rem .85rem;
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  color: var(--text-secondary);
+  background: transparent;
+  cursor: pointer;
+}
+.meditation-filter.active { color: var(--primary-color); border-color: var(--primary-color); background: rgba(127,179,168,.12); }
+.meditation-video-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+.meditation-video-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .55rem;
+  padding: .85rem;
+  border: 1px solid var(--border-color);
+  border-radius: 15px;
+  text-align: start;
+  color: var(--text-primary);
+  background: var(--bg-color);
+  cursor: pointer;
+  transition: border-color .2s, transform .2s;
+}
+.meditation-video-card:hover { transform: translateY(-2px); border-color: var(--primary-color); }
+.meditation-video-card.selected { border-color: var(--primary-color); box-shadow: 0 0 0 2px rgba(127,179,168,.15); }
+.meditation-card-art {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  color: #527e75;
+  background: linear-gradient(135deg, #e3eee9, #eee8f5);
+}
+.meditation-card-meta { color: var(--primary-color); font-size: .75rem; font-weight: 700; }
+.meditation-card-creator { color: var(--text-secondary); font-size: .85rem; }
+.meditation-empty { color: var(--text-secondary); padding: 1rem 0; }
+.meditation-notice { padding: 1rem 1.2rem; border-radius: 14px; background: rgba(127,179,168,.12); }
+.meditation-notice p, .meditation-safety-note { color: var(--text-secondary); line-height: 1.65; margin: .4rem 0 0; font-size: .9rem; }
+.meditation-safety-note { padding: 0 .25rem 1rem; }
+@media (max-width: 700px) {
+  .meditation-videos-page { padding: 1rem; }
+  .meditation-section-heading, .meditation-library-heading { align-items: flex-start; flex-direction: column; }
+  .meditation-search { width: 100%; box-sizing: border-box; }
+  .meditation-youtube-link { white-space: normal; }
+}
