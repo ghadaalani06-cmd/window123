@@ -23,6 +23,7 @@ const Journal = lazy(() => import('./components/Journal'))
 const MeditationVideos = lazy(() => import('./components/MeditationVideos'))
 const PhysicalExerciseVideos = lazy(() => import('./components/PhysicalExerciseVideos'))
 const MentalHealthArticles = lazy(() => import('./components/MentalHealthArticles'))
+const IslamicPrayers = lazy(() => import('./components/IslamicPrayers'))
 const AIWellnessHub = lazy(() => import('./components/AIWellnessHub'))
 const HabitsGoals = lazy(() => import('./components/HabitsGoals'))
 const Hobbies = lazy(() => import('./components/Hobbies'))
@@ -194,6 +195,7 @@ function App() {
                     <Route path="/mind/journal" element={<Journal />} />
                     <Route path="/mind/meditation" element={<MeditationVideos />} />
                     <Route path="/mind/articles" element={<MentalHealthArticles />} />
+                    <Route path="/mind/islamic-prayers" element={<IslamicPrayers />} />
                     <Route path="/mind/emotions" element={<EmotionInsights />} />
                     <Route path="/body/nutrition" element={<Nutrition />} />
                     <Route path="/body/water" element={<WaterLog />} />
