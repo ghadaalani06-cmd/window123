@@ -16,6 +16,7 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
       { label: t('sidebar.journal'), path: '/mind/journal' },
       { label: i18n.language?.startsWith('ar') ? 'فيديوهات التأمل' : 'Meditation videos', path: '/mind/meditation' },
       { label: i18n.language?.startsWith('ar') ? 'مقالات الصحة النفسية' : 'Mental health articles', path: '/mind/articles' },
+      { label: i18n.language?.startsWith('ar') ? 'الأدعية والأذكار' : 'Islamic prayers & duaa', path: '/mind/islamic-prayers' },
       { label: t('sidebar.voiceJournal'), path: '/mind/voice-journal' },
       { label: t('sidebar.cbtTherapy'), path: '/mind/cbt-therapy' },
       { label: t('sidebar.emotionInsights'), path: '/mind/emotions' }
