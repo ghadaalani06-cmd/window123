@@ -15,6 +15,7 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
     { icon: Brain, label: t('nav.mind'), children: [
       { label: t('sidebar.journal'), path: '/mind/journal' },
       { label: i18n.language?.startsWith('ar') ? 'فيديوهات التأمل' : 'Meditation videos', path: '/mind/meditation' },
+      { label: i18n.language?.startsWith('ar') ? 'مقالات الصحة النفسية' : 'Mental health articles', path: '/mind/articles' },
       { label: t('sidebar.voiceJournal'), path: '/mind/voice-journal' },
       { label: t('sidebar.cbtTherapy'), path: '/mind/cbt-therapy' },
       { label: t('sidebar.emotionInsights'), path: '/mind/emotions' }
